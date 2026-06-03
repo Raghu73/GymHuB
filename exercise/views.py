@@ -42,7 +42,7 @@ def exercise_edit(request,pk):
 @login_required
 def exercise_delete(request,pk):
     if not request.user.is_staff:
-        messages.error(request, "Only admin can delete exercises.")
+        messages.error(request, "Only admin can delete  All  exercises ,Admin  not provide the control in hand of the User  .")
         return redirect('exercise_list')
 
     exercise=get_object_or_404(Exercise,pk=pk)
