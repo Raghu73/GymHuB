@@ -1,0 +1,30 @@
+{% extends 'members/base.html' %}
+{% block title %}Add Set{% endblock %}
+{% block content %}
+<a href="{% url 'session_detail' log.session.pk %}" style="color:var(--muted);font-size:.85rem">← Back to Session</a>
+<div style="max-width:480px;margin:1.5rem auto 0">
+  <div class="page-title" style="margin-bottom:.3rem">Log a Set</div>
+  <p style="color:var(--muted);font-size:.88rem;margin-bottom:1.5rem">Exercise: <strong style="color:var(--text)">{{ log.exercise.name }}</strong></p>
+  <div class="card">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-row">
+        <div class="form-group"><label>Set Number</label>{{ form.set_number }}</div>
+        <div class="form-group"><label>Set Type</label>{{ form.set_type }}</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Reps</label>{{ form.reps }}</div>
+        <div class="form-group"><label>Weight (kg)</label>{{ form.weight_kg }}</div>
+      </div>
+      <div class="form-group"><label>Duration (seconds) — for cardio</label>{{ form.duration_seconds }}</div>
+      <div class="form-group" style="display:flex;align-items:center;gap:.8rem">
+        {{ form.is_completed }} <label style="margin:0;text-transform:none;font-size:.9rem">Set Completed</label>
+      </div>
+      <div style="display:flex;gap:.8rem;margin-top:1rem">
+        <button type="submit" class="btn btn-primary">Log Set</button>
+        <a href="{% url 'session_detail' log.session.pk %}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

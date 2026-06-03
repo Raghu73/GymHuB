@@ -1,0 +1,26 @@
+{% extends 'members/base.html' %}
+{% block title %}Members — GymApp{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="page-title">All Members</div>
+  <span class="chip chip-purple">{{ members|length }} members</span>
+</div>
+<div class="grid-3">
+  {% for m in members %}
+  <div class="card">
+    <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.4rem">{{ m.user.get_full_name|default:m.user.username }}</div>
+    <div style="color:var(--muted);font-size:.82rem;margin-bottom:.7rem">@{{ m.user.username }}</div>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+      <span class="chip chip-purple">{{ m.get_fitness_level_display }}</span>
+      <span class="chip chip-cyan">{{ m.get_goal_display }}</span>
+    </div>
+    {% if m.bmi %}
+    <div style="margin-top:.7rem;font-size:.82rem;color:var(--muted)">BMI: <strong style="color:var(--text)">{{ m.bmi }}</strong></div>
+    {% endif %}
+    <div style="margin-top:.5rem;font-size:.8rem;color:var(--muted)">{{ m.total_sessions }} sessions logged</div>
+  </div>
+  {% empty %}
+  <div class="empty"><div class="empty-icon">👥</div><p>No members yet.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

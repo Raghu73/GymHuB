@@ -1,0 +1,59 @@
+{% extends 'members/base.html' %}
+{% block title %}Exercises — GymApp{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-title">Exercise Library</div>
+    <div class="page-subtitle">{{ exercises|length }} exercises available</div>
+  </div>
+  <a href="{% url 'exercise_create' %}" class="btn btn-primary">+ Add Exercise</a>
+</div>
+
+<!-- Filters -->
+<div class="card" style="margin-bottom:1.2rem">
+  <form method="get" style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap">
+    <div class="form-group" style="margin:0;flex:1;min-width:160px">
+      <label>Search</label>
+      <input type="text" name="search" value="{{ search }}" placeholder="Search exercises...">
+    </div>
+    <div class="form-group" style="margin:0;min-width:140px">
+      <label>Category</label>
+      <select name="category">
+        <option value="">All Categories</option>
+        {% for k,v in categories %}<option value="{{ k }}" {% if k == selected_category %}selected{% endif %}>{{ v }}</option>{% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-ghost">Filter</button>
+    <a href="{% url 'exercise_list' %}" class="btn btn-ghost">Reset</a>
+  </form>
+</div>
+
+{% if exercise%}
+<div class="grid-3">
+  {% for ex in exercise %}
+  <div class="card" style="border-top:3px solid {% if ex.category == 'strength' %}var(--accent){% elif ex.category == 'cardio' %}var(--pink){% elif ex.category == 'flexibility' %}var(--green){% else %}var(--yellow){% endif %};transition:transform .2s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.6rem">
+      <a href="{% url 'exercise_detail' ex.pk %}" style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--text)">{{ ex.name }}</a>
+      <span class="chip {% if ex.difficulty == 'beginner' %}chip-green{% elif ex.difficulty == 'intermediate' %}chip-yellow{% else %}chip-pink{% endif %}">{{ ex.get_difficulty_display }}</span>
+    </div>
+    <div style="margin-bottom:.6rem">
+      <span class="chip chip-purple">{{ ex.get_category_display }}</span>
+      <span class="chip chip-cyan" style="margin-left:.3rem">{{ ex.get_equipment_display }}</span>
+    </div>
+    {% if ex.primary_muscles.all %}
+    <div style="font-size:.78rem;color:var(--muted);margin-bottom:.8rem">
+      💪 {{ ex.primary_muscles.all|join:", " }}
+    </div>
+    {% endif %}
+    <div style="display:flex;gap:.5rem;margin-top:auto">
+      <a href="{% url 'exercise_detail' ex.pk %}" class="btn btn-ghost btn-sm">View</a>
+      <a href="{% url 'exercise_edit' ex.pk %}"   class="btn btn-ghost btn-sm">Edit</a>
+      <a href="{% url 'exercise_delete' ex.pk %}" class="btn btn-danger btn-sm">Delete</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty"><div class="empty-icon">🏋️</div><p>No exercises found. <a href="{% url 'exercise_create' %}">Add one!</a></p></div>
+{% endif %}
+{% endblock %}

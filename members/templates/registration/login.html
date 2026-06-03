@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login — GymApp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#08080f;--surface:#111120;--surface2:#181830;--border:#252540;--accent:#7c6aff;--pink:#ff6a8a;--text:#eeeeff;--muted:#6060a0}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;background-image:radial-gradient(ellipse at 30% 40%,rgba(124,106,255,.08) 0,transparent 60%),radial-gradient(ellipse at 70% 60%,rgba(255,106,138,.06) 0,transparent 50%)}
+    .box{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2.5rem;width:100%;max-width:400px}
+    .logo{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center;margin-bottom:.3rem}
+    .sub{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:2rem}
+    .form-group{margin-bottom:1rem}
+    label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.06em}
+    input{width:100%;padding:.7rem .9rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
+    input:focus{border-color:var(--accent)}
+    .btn{width:100%;padding:.8rem;background:linear-gradient(135deg,var(--accent),#9b8aff);border:none;border-radius:12px;color:#fff;font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;margin-top:.5rem;transition:opacity .2s}
+    .btn:hover{opacity:.88}
+    .link{text-align:center;margin-top:1.2rem;font-size:.83rem;color:var(--muted)}
+    .link a{color:var(--accent)}
+    .errors{background:rgba(255,106,138,.1);border:1px solid rgba(255,106,138,.25);border-radius:8px;padding:.6rem .9rem;font-size:.82rem;color:var(--pink);margin-bottom:1rem}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="logo">💪 GymApp</div>
+    <div class="sub">Login to your account</div>
+    {% if form.errors %}
+    <div class="errors">Invalid username or password.</div>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" autofocus>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password">
+      </div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+    <div class="link">Don't have an account? <a href="{% url 'register' %}">Register</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends 'members/base.html' %}
+{% block title %}My Profile — GymApp{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="page-title">My Profile</div>
+  <div style="display:flex;gap:.5rem">
+    {% if profile.bmi %}<span class="chip chip-cyan">BMI: {{ profile.bmi }}</span>{% endif %}
+    <span class="chip chip-purple">{{ profile.get_fitness_level_display }}</span>
+  </div>
+</div>
+
+<div style="max-width:660px">
+  <div class="card">
+    <div style="margin-bottom:1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem">{{ user.get_full_name|default:user.username }}</div>
+      <div style="color:var(--muted);font-size:.85rem">{{ user.email }}</div>
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-row">
+        <div class="form-group"><label>Phone</label>{{ form.phone }}</div>
+        <div class="form-group"><label>Gender</label>{{ form.gender }}</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Date of Birth</label>{{ form.date_of_birth }}</div>
+        <div class="form-group"><label>Fitness Level</label>{{ form.fitness_level }}</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Height (cm)</label>{{ form.height_cm }}</div>
+        <div class="form-group"><label>Weight (kg)</label>{{ form.weight_kg }}</div>
+      </div>
+      <div class="form-group"><label>Primary Goal</label>{{ form.goal }}</div>
+      <div class="form-group"><label>Bio</label>{{ form.bio }}</div>
+      <button type="submit" class="btn btn-primary">Save Profile</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

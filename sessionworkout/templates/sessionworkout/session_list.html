@@ -1,0 +1,61 @@
+{% extends 'members/base.html' %}
+{% block title %}Sessions — GymApp{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-title">My Workout Sessions</div>
+    <div class="page-subtitle">{{ sessions|length }} sessions total</div>
+  </div>
+  <a href="{% url 'session_create' %}" class="btn btn-primary">+ New Session</a>
+</div>
+
+<div class="card" style="margin-bottom:1.2rem">
+  <form method="get" style="display:flex;gap:1rem;align-items:flex-end">
+    <div class="form-group" style="margin:0;min-width:160px">
+      <label>Filter by Status</label>
+      <select name="status" onchange="this.form.submit()">
+        <option value="">All</option>
+        {% for k,v in status_choices %}<option value="{{ k }}" {% if k == selected_status %}selected{% endif %}>{{ v }}</option>{% endfor %}
+      </select>
+    </div>
+    <a href="{% url 'session_list' %}" class="btn btn-ghost btn-sm">Reset</a>
+  </form>
+</div>
+
+{% if sessions %}
+<div class="card" style="padding:0;overflow:hidden">
+  <table>
+    <thead>
+      <tr>
+        <th>Session</th><th>Date</th><th>Status</th><th>Exercises</th><th>Rating</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for s in sessions %}
+    <tr>
+      <td><a href="{% url 'session_detail' s.pk %}" style="font-weight:500;color:var(--text)">{{ s.title|default:"Workout Session" }}</a></td>
+      <td style="color:var(--muted)">{{ s.date }}</td>
+      <td>
+        {% if s.status == 'completed' %}<span class="chip chip-green">Completed</span>
+        {% elif s.status == 'planned' %}<span class="chip chip-yellow">Planned</span>
+        {% elif s.status == 'in_progress' %}<span class="chip chip-purple">In Progress</span>
+        {% else %}<span class="chip chip-pink">{{ s.get_status_display }}</span>{% endif %}
+      </td>
+      <td style="color:var(--cyan)">{{ s.total_exercises }}</td>
+      <td>{% if s.rating %}{{ s.rating }}/5 ⭐{% else %}<span style="color:var(--muted)">—</span>{% endif %}</td>
+      <td>
+        <div style="display:flex;gap:.4rem">
+          <a href="{% url 'session_detail' s.pk %}" class="btn btn-ghost btn-sm">View</a>
+          <a href="{% url 'session_edit' s.pk %}"   class="btn btn-ghost btn-sm">Edit</a>
+          <a href="{% url 'session_delete' s.pk %}" class="btn btn-danger btn-sm">Del</a>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty"><div class="empty-icon">📋</div><p>No sessions yet. <a href="{% url 'session_create' %}">Log your first workout!</a></p></div>
+{% endif %}
+{% endblock %}

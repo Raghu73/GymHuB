@@ -1,0 +1,43 @@
+{% extends 'members/base.html' %}
+{% block title %}{{ exercise.name }} — GymApp{% endblock %}
+{% block content %}
+<a href="{% url 'exercise_list' %}" style="color:var(--muted);font-size:.85rem">← Back to Exercises</a>
+<div style="margin-top:1.5rem">
+  <div class="page-header">
+    <div>
+      <div class="page-title">{{ exercise.name }}</div>
+      <div style="display:flex;gap:.5rem;margin-top:.5rem">
+        <span class="chip chip-purple">{{ exercise.get_category_display }}</span>
+        <span class="chip {% if exercise.difficulty == 'beginner' %}chip-green{% elif exercise.difficulty == 'intermediate' %}chip-yellow{% else %}chip-pink{% endif %}">{{ exercise.get_difficulty_display }}</span>
+        <span class="chip chip-cyan">{{ exercise.get_equipment_display }}</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:.5rem">
+      <a href="{% url 'exercise_edit' exercise.pk %}"   class="btn btn-ghost">Edit</a>
+      <a href="{% url 'exercise_delete' exercise.pk %}" class="btn btn-danger">Delete</a>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <strong style="font-family:'Syne',sans-serif;display:block;margin-bottom:.8rem">Details</strong>
+      {% if exercise.description %}<p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem">{{ exercise.description }}</p>{% endif %}
+      {% if exercise.primary_muscles.all %}
+      <div style="margin-bottom:.8rem"><label>Primary Muscles</label><div>{% for m in exercise.primary_muscles.all %}<span class="chip chip-purple" style="margin:.15rem">{{ m.name }}</span>{% endfor %}</div></div>
+      {% endif %}
+      {% if exercise.calories_per_min %}<div><label>Calories / Min</label><span style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:var(--yellow)">~{{ exercise.calories_per_min }}</span> kcal</div>{% endif %}
+    </div>
+    {% if exercise.instructions %}
+    <div class="card">
+      <strong style="font-family:'Syne',sans-serif;display:block;margin-bottom:.8rem">Instructions</strong>
+      <p style="font-size:.88rem;color:var(--muted);line-height:1.7">{{ exercise.instructions }}</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <strong style="font-family:'Syne',sans-serif;display:block;margin-bottom:.5rem">Also available via API</strong>
+    <code style="color:var(--green);font-size:.85rem;background:var(--surface2);padding:.3rem .7rem;border-radius:6px">GET /api/exercises/{{ exercise.pk }}/</code>
+  </div>
+</div>
+{% endblock %}

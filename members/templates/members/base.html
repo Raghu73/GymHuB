@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}GymApp{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#08080f;--surface:#111120;--surface2:#181830;--border:#252540;
+      --accent:#7c6aff;--pink:#ff6a8a;--green:#3dffa0;--yellow:#ffd166;--cyan:#38bdf8;
+      --text:#eeeeff;--muted:#6060a0;--radius:14px;
+    }
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{opacity:.8}
+
+    /* NAV */
+    nav{background:rgba(8,8,15,.95);border-bottom:1px solid var(--border);padding:.8rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+    .nav-logo{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .nav-links{display:flex;align-items:center;gap:.3rem}
+    .nav-links > a{color:var(--muted);font-size:.85rem;font-weight:500;transition:color .2s;padding:.4rem .7rem;border-radius:8px}
+    .nav-links > a:hover{color:var(--text);background:var(--surface2);opacity:1}
+    .nav-pill{padding:.35rem .9rem;background:var(--surface2);border:1px solid var(--border);border-radius:20px;font-size:.8rem;color:var(--accent)!important}
+    .btn-nav{padding:.4rem 1rem;background:var(--accent);border-radius:8px;color:#fff!important;font-size:.82rem;font-weight:600}
+
+    /* DROPDOWN */
+    .nav-dropdown{position:relative}
+    .nav-dropdown-btn{color:var(--muted);font-size:.85rem;font-weight:500;padding:.4rem .7rem;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:.35rem;background:none;border:none;font-family:'DM Sans',sans-serif;transition:all .2s}
+    .nav-dropdown-btn:hover{color:var(--text);background:var(--surface2)}
+    .nav-dropdown-btn .arrow{font-size:.65rem;transition:transform .2s;margin-left:2px}
+    .nav-dropdown:hover .nav-dropdown-btn{color:var(--text);background:var(--surface2)}
+    .nav-dropdown:hover .arrow{transform:rotate(180deg)}
+    .dropdown-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;min-width:210px;padding:.5rem;box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:200}
+    .nav-dropdown:hover .dropdown-menu{display:block;animation:fadeIn .15s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+    .dropdown-menu a{display:flex;align-items:center;gap:.65rem;padding:.55rem .8rem;border-radius:8px;color:var(--muted);font-size:.83rem;transition:all .2s;opacity:5}
+    .dropdown-menu a:hover{background:var(--surface2);color:var(--text);opacity:1}
+    .dropdown-menu a .icon{font-size:.9rem;width:20px;text-align:center}
+    .dropdown-divider{border:none;border-top:1px solid var(--border);margin:.4rem 0}
+    .dropdown-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding:.5rem .8rem .2rem;display:block}
+
+    /* MAIN */
+    main{flex:1;max-width:1100px;width:100%;margin:0 auto;padding:2rem 1.5rem}
+
+    /* MESSAGES */
+    .messages{margin-bottom:1rem}
+    .msg{padding:.7rem 1rem;border-radius:10px;font-size:.85rem;margin-bottom:.5rem}
+    .msg-success{background:rgba(61,255,160,.1);border:1px solid rgba(61,255,160,.25);color:var(--green)}
+    .msg-error  {background:rgba(255,106,138,.1);border:1px solid rgba(255,106,138,.25);color:var(--pink)}
+    .msg-info   {background:rgba(124,106,255,.1);border:1px solid rgba(124,106,255,.25);color:var(--accent)}
+
+    /* CARDS */
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+    .card-sm{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem}
+
+    /* BUTTONS */
+    .btn{padding:.55rem 1.2rem;border-radius:10px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;transition:all .2s;display:inline-block;text-align:center}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-primary:hover{background:#6a58e8;color:#fff;opacity:1}
+    .btn-danger{background:rgba(255,106,138,.15);border:1px solid rgba(255,106,138,.3);color:var(--pink)}
+    .btn-danger:hover{background:rgba(255,106,138,.25);color:var(--pink);opacity:1}
+    .btn-ghost{background:var(--surface2);border:1px solid var(--border);color:var(--text)}
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent);opacity:1}
+    .btn-sm{padding:.35rem .8rem;font-size:.8rem}
+
+    /* FORMS */
+    .form-group{margin-bottom:1rem}
+    label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.06em}
+    input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],select,textarea{
+      width:100%;padding:.65rem .9rem;background:var(--surface2);border:1px solid var(--border);
+      border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,106,255,.12)}
+    textarea{resize:vertical;min-height:70px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .form-errors{font-size:.78rem;color:var(--pink);margin-top:.3rem}
+
+    /* PAGE HEADER */
+    .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+    .page-title{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800}
+    .page-subtitle{font-size:.85rem;color:var(--muted);margin-top:.25rem}
+
+    /* CHIPS */
+    .chip{display:inline-block;padding:.2rem .65rem;border-radius:20px;font-size:.72rem;font-weight:500;border:1px solid transparent}
+    .chip-purple{background:rgba(124,106,255,.12);color:var(--accent);border-color:rgba(124,106,255,.25)}
+    .chip-pink  {background:rgba(255,106,138,.12);color:var(--pink);border-color:rgba(255,106,138,.25)}
+    .chip-green {background:rgba(61,255,160,.12);color:var(--green);border-color:rgba(61,255,160,.25)}
+    .chip-yellow{background:rgba(255,209,102,.12);color:var(--yellow);border-color:rgba(255,209,102,.25)}
+    .chip-cyan  {background:rgba(56,189,248,.12);color:var(--cyan);border-color:rgba(56,189,248,.25)}
+
+    /* TABLE */
+    table{width:100%;border-collapse:collapse}
+    th{text-align:left;padding:.7rem 1rem;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border)}
+    td{padding:.8rem 1rem;border-bottom:1px solid var(--border);font-size:.88rem}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:var(--surface2)}
+
+    /* GRID */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+
+    /* STAT CARD */
+    .stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;line-height:1}
+    .stat-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:.3rem}
+
+    /* EMPTY STATE */
+    .empty{text-align:center;padding:4rem 2rem;color:var(--muted)}
+    .empty-icon{font-size:2.5rem;margin-bottom:.8rem}
+
+    /* DIVIDER */
+    hr{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
+
+    /* FOOTER */
+    footer{border-top:1px solid var(--border);padding:1rem 2rem;text-align:center;font-size:.78rem;color:var(--muted)}
+
+    @media(max-width:768px){
+      .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+      nav{padding:.8rem 1rem}
+      main{padding:1.2rem 1rem}
+      .nav-links{gap:.2rem}
+    }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<nav>
+  <a href="{% url 'dashboard' %}" class="nav-logo">💪 GymApp</a>
+
+  {% if user.is_authenticated %}
+  <div class="nav-links">
+
+    <!-- Dashboard -->
+    <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+
+    <!-- Sessions Dropdown -->
+    <div class="nav-dropdown">
+      <button class="nav-dropdown-btn">📋 Sessions <span class="arrow">▼</span></button>
+      <div class="dropdown-menu">
+        <span class="dropdown-label">Sessions</span>
+        <a href="{% url 'session_list' %}"><span class="icon">📋</span> All Sessions</a>
+        <a href="{% url 'session_create' %}"><span class="icon">➕</span> New Session</a>
+      </div>
+    </div>
+
+    <!-- Exercises Dropdown -->
+    <div class="nav-dropdown">
+      <button class="nav-dropdown-btn">🏋️ Exercises <span class="arrow">▼</span></button>
+      <div class="dropdown-menu">
+        <span class="dropdown-label">Exercises</span>
+        <a href="{% url 'exercise_list' %}"><span class="icon">🏋️</span> All Exercises</a>
+        {% comment %} <a href="{% url 'exercise_create' %}"><span class="icon">➕</span> Add Exercise</a> {% endcomment %}
+      </div>
+    </div>
+
+    <!-- Members Dropdown -->
+    <div class="nav-dropdown">
+      <button class="nav-dropdown-btn">👥 Members <span class="arrow">▼</span></button>
+      <div class="dropdown-menu">
+        <span class="dropdown-label">Members</span>
+        <a href="{% url 'member_list' %}"><span class="icon">👥</span> All Members</a>
+        {% comment %} <a href="{% url 'profile' %}"><span class="icon">👤</span> My Profile</a> {% endcomment %}
+      </div>
+    </div>
+
+
+    <!-- User + Logout -->
+    <div class="nav-dropdown">
+      <button class="nav-dropdown-btn">👤 {{ user.username }} <span class="arrow">▼</span></button>
+      <div class="dropdown-menu">
+        <span class="dropdown-label">Account</span>
+        <a href="{% url 'profile' %}"><span class="icon">✏️</span> Edit Profile</a>
+        <a href="{% url 'member_list' %}"><span class="icon">👥</span> All Members</a>
+        <div class="dropdown-divider"></div>
+        <a href="/admin/" target="_blank"><span class="icon">⚙️</span> Admin Panel</a>
+        <div class="dropdown-divider"></div>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" style="width:100%;display:flex;align-items:center;gap:.65rem;padding:.55rem .8rem;border-radius:8px;color:var(--pink);font-size:.83rem;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s" onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background='none'">
+            <span style="width:20px;text-align:center">🚪</span> Logout
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+  {% else %}
+  <div class="nav-links">
+    <a href="{% url 'register' %}" class="btn-ghost btn" style="font-size:.82rem;padding:.4rem .9rem">Register</a>
+    <a href="{% url 'login' %}" class="btn-nav btn">Login</a>
+  </div>
+  {% endif %}
+</nav>
+
+<main>
+  {% if messages %}
+  <div class="messages">
+    {% for msg in messages %}
+    <div class="msg msg-{{ msg.tags }}">{{ msg }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer>GymApp &mdash; Django + DRF &mdash; Built for learning</footer>
+</body>
+</html>

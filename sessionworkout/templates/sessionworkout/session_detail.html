@@ -1,0 +1,72 @@
+{% extends 'members/base.html' %}
+{% block title %}{{ session.title|default:"Session" }} — GymApp{% endblock %}
+{% block content %}
+<a href="{% url 'session_list' %}" style="color:var(--muted);font-size:.85rem">← Back to Sessions</a>
+<div style="margin-top:1.5rem">
+  <div class="page-header">
+    <div>
+      <div class="page-title">{{ session.title|default:"Workout Session" }}</div>
+      <div style="display:flex;gap:.5rem;margin-top:.4rem;align-items:center">
+        <span style="color:var(--muted);font-size:.85rem">{{ session.date }}</span>
+        {% if session.status == 'completed' %}<span class="chip chip-green">Completed</span>
+        {% elif session.status == 'planned' %}<span class="chip chip-yellow">Planned</span>
+        {% elif session.status == 'in_progress' %}<span class="chip chip-purple">In Progress</span>
+        {% else %}<span class="chip chip-pink">{{ session.get_status_display }}</span>{% endif %}
+        {% if session.rating %}<span style="font-size:.85rem">⭐ {{ session.rating }}/5</span>{% endif %}
+      </div>
+    </div>
+    <div style="display:flex;gap:.5rem">
+      <a href="{% url 'add_exercise_log' session.pk %}" class="btn btn-primary">+ Add Exercise</a>
+      <a href="{% url 'session_edit' session.pk %}" class="btn btn-ghost">Edit</a>
+      <a href="{% url 'session_delete' session.pk %}" class="btn btn-danger">Delete</a>
+    </div>
+  </div>
+
+  {% if session.notes %}
+  <div class="card" style="margin-bottom:1rem;padding:.9rem 1.2rem">
+    <span style="color:var(--muted);font-size:.85rem">📝 {{ session.notes }}</span>
+  </div>
+  {% endif %}
+
+  <div class="grid-3" style="margin-bottom:1.2rem">
+    <div class="card-sm"><div class="stat-num" style="font-size:1.4rem;color:var(--accent)">{{ session.total_exercises }}</div><div class="stat-label">Exercises</div></div>
+    <div class="card-sm"><div class="stat-num" style="font-size:1.4rem;color:var(--cyan)">{{ session.total_sets }}</div><div class="stat-label">Total Sets</div></div>
+    <div class="card-sm"><div class="stat-num" style="font-size:1.4rem;color:var(--green)">{{ session.get_status_display }}</div><div class="stat-label">Status</div></div>
+  </div>
+
+  {% if session.exercise_logs.all %}
+  {% for log in session.exercise_logs.all %}
+  <div class="card" style="margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
+      <div>
+        <span style="font-family:'Syne',sans-serif;font-weight:700">{{ log.exercise.name }}</span>
+        <span class="chip chip-purple" style="margin-left:.5rem">{{ log.exercise.get_category_display }}</span>
+      </div>
+      <a href="{% url 'add_set_log' log.pk %}" class="btn btn-ghost btn-sm">+ Set</a>
+    </div>
+    {% if log.set_logs.all %}
+    <table>
+      <thead><tr><th>Set</th><th>Type</th><th>Reps</th><th>Weight</th><th>Duration</th><th>Done</th></tr></thead>
+      <tbody>
+      {% for s in log.set_logs.all %}
+      <tr>
+        <td>{{ s.set_number }}</td>
+        <td><span class="chip chip-cyan">{{ s.get_set_type_display }}</span></td>
+        <td>{% if s.reps %}<strong>{{ s.reps }}</strong>{% else %}—{% endif %}</td>
+        <td>{% if s.weight_kg %}<strong style="color:var(--yellow)">{{ s.weight_kg }}kg</strong>{% else %}—{% endif %}</td>
+        <td>{% if s.duration_seconds %}{{ s.duration_seconds }}s{% else %}—{% endif %}</td>
+        <td>{% if s.is_completed %}✅{% else %}❌{% endif %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="color:var(--muted);font-size:.85rem">No sets logged yet. <a href="{% url 'add_set_log' log.pk %}">Add a set →</a></p>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% else %}
+  <div class="empty"><div class="empty-icon">🏋️</div><p>No exercises added yet. <a href="{% url 'add_exercise_log' session.pk %}">Add your first exercise!</a></p></div>
+  {% endif %}
+</div>
+{% endblock %}
