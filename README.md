@@ -40,7 +40,7 @@ python manage.py runserver
 - ✅ Muscle Group tagging
 - ✅ Calories per minute tracking
 
- workoutSessions App
+ Sessionworkout App
 - ✅ Create & Log Workout Sessions
 - ✅ Session Status (Planned / In Progress / Completed / Skipped)
 - ✅ Add exercises to each session
